@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shawarma by Chef | Authentic Chicken &amp; Lamb Shawarma in Birmingham</title>
+<meta name="description" content="Shawarma by Chef Birmingham — order Chicken Shawarma, Lamb Shawarma, Falafel, Fries, Salad & Hummus. Fast delivery & takeaway. Order online now.">
+<meta property="og:title" content="Shawarma by Chef | Authentic Chicken & Lamb Shawarma in Birmingham">
+<meta property="og:description" content="Freshly made Chicken Shawarma, Lamb Shawarma, Falafel, Fries, Salad & Hummus. Fast delivery & takeaway.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#DC0000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  /* ---- Theme tokens ---- */
+  :root {
+    --red: #DC0000;         /* Ferrari red */
+    --red-deep: #A60000;
+    --yellow: #FFEB00;      /* Modena yellow */
+    --yellow-soft: #FFF37A;
+    --cream: #FFF6E0;
+    --ink: #1B0E09;
+    --radius: 22px;
+    --border: 3px solid var(--ink);
+    --shadow: 6px 6px 0 var(--ink);
+    --max: 1160px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font-family: "DM Sans", system-ui, sans-serif; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+  img { max-width: 100%; display: block; }
+  a { color: inherit; }
+  .wrap { width: min(var(--max), 100% - 40px); margin-inline: auto; }
+  h1, h2, h3 { font-family: "Anton", Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: 1; margin: 0; letter-spacing: .01em; }
+  h2 { font-size: clamp(2.4rem, 6vw, 4.2rem); }
+  .section { padding: clamp(64px, 9vw, 112px) 0; position: relative; }
+  .tag { display: inline-block; background: var(--ink); color: var(--yellow); font-weight: 700; font-size: .78rem; letter-spacing: .18em; text-transform: uppercase; padding: 7px 16px; border-radius: 999px; margin-bottom: 18px; }
+  .skip { position: absolute; left: -999px; }
+  .skip:focus { left: 12px; top: 12px; background: var(--yellow); padding: 8px 14px; border-radius: 8px; z-index: 100; }
+
+  .btn { display: inline-block; text-decoration: none; cursor: pointer; font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: .06em; font-size: 1.05rem; background: var(--red); color: #fff; padding: 15px 32px; border: var(--border); border-radius: 999px; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); }
+  .btn:active { transform: translate(3px,3px); box-shadow: 1px 1px 0 var(--ink); }
+  .btn.yellow { background: var(--yellow); color: var(--ink); }
+  .btn.white { background: #fff; color: var(--ink); }
+
+  /* Marquee strips */
+  .marquee { overflow: hidden; white-space: nowrap; border-block: var(--border); font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: .08em; }
+  .marquee .track { display: inline-flex; animation: slide 28s linear infinite; }
+  .marquee span { padding: 12px 26px; font-size: 1.05rem; }
+  .marquee span::after { content: "✦"; margin-left: 52px; opacity: .85; }
+  .marquee.top { background: var(--ink); color: var(--yellow); border: 0; }
+  .marquee.top .track { animation-duration: 36s; }
+  .marquee.top span { font-size: .85rem; padding: 9px 22px; }
+  .marquee.band { background: var(--red); color: var(--yellow); position: relative; z-index: 3; }
+  .marquee.band span { font-size: 1.6rem; padding: 14px 30px; }
+  @keyframes slide { to { transform: translateX(-50%); } }
+
+  /* Header */
+  header.site { position: sticky; top: 0; z-index: 60; padding: 14px 0; background: var(--cream); border-bottom: var(--border); }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+  .brand { font-family: "Anton", sans-serif; font-size: 1.7rem; text-transform: uppercase; text-decoration: none; letter-spacing: .02em; line-height: 1; }
+  .brand span { background: var(--red); color: var(--yellow); padding: 2px 10px; border-radius: 10px; margin-left: 4px; display: inline-block; }
+  .nav ul { list-style: none; display: flex; gap: 6px; margin: 0; padding: 0; }
+  .nav ul a { text-decoration: none; font-weight: 700; font-size: .92rem; padding: 8px 16px; border-radius: 999px; transition: background .15s; }
+  .nav ul a:hover { background: var(--yellow); }
+  .nav .btn { padding: 10px 22px; font-size: .95rem; box-shadow: 3px 3px 0 var(--ink); }
+  @media (max-width: 860px) { .nav ul { display: none; } }
+
+  /* Hero */
+  .hero { background: var(--yellow); overflow: hidden; padding-bottom: 70px; }
+  .hero::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(var(--red) 2px, transparent 2.5px); background-size: 28px 28px; opacity: .18; pointer-events: none; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: 1.1fr 1fr; gap: 50px; align-items: center; padding: clamp(40px, 7vw, 84px) 0 0; }
+  .hero h1 { font-size: clamp(3.2rem, 9.5vw, 7.4rem); color: var(--red); text-shadow: 4px 4px 0 var(--ink); -webkit-text-stroke: 2px var(--ink); paint-order: stroke fill; }
+  .hero h1 .alt { color: var(--cream); }
+  .hero p.lead { font-size: 1.15rem; font-weight: 500; max-width: 31em; margin: 24px 0 32px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 16px; }
+  .pics { position: relative; }
+  .pics img.main { width: 100%; aspect-ratio: 7/5; object-fit: cover; border: var(--border); border-radius: var(--radius); box-shadow: 10px 10px 0 var(--ink); background: var(--cream); }
+  .sticker { position: absolute; left: -26px; bottom: -28px; width: 130px; height: 130px; display: grid; place-items: center; text-align: center; background: var(--red); color: var(--yellow); border: var(--border); border-radius: 50%; font-family: "Anton", sans-serif; text-transform: uppercase; line-height: 1.05; font-size: 1.3rem; box-shadow: 4px 4px 0 var(--ink); animation: pulse 3.5s ease-in-out infinite; }
+  .sticker b { display: block; font-size: 2.1rem; font-weight: 400; }
+  @keyframes pulse { 50% { transform: scale(1.06); } }
+  @media (max-width: 900px) { .hero-grid { grid-template-columns: 1fr; } .pics { margin: 20px 20px 0 10px; } .sticker { left: -10px; width: 110px; height: 110px; font-size: 1.1rem; } }
+
+  /* Menu */
+  .menu { background: var(--red); color: #fff; }
+  .menu .tag { background: var(--yellow); color: var(--ink); }
+  .menu h2 { color: var(--yellow); text-shadow: 4px 4px 0 var(--ink); }
+  .section-head { margin-bottom: 48px; }
+  .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 26px; }
+  .item { background: var(--cream); color: var(--ink); border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 28px 26px 30px; transition: transform .2s, box-shadow .2s; position: relative; }
+  .item:nth-child(3n+1) { background: var(--yellow-soft); }
+  .item:hover { transform: translate(-4px,-6px); box-shadow: 11px 11px 0 var(--ink); }
+  .item .ico { font-size: 2.6rem; display: inline-grid; place-items: center; width: 72px; height: 72px; background: #fff; border: var(--border); border-radius: 50%; }
+  .item h3 { font-size: 1.7rem; margin: 18px 0 8px; color: var(--red); }
+  .item p { margin: 0; font-weight: 500; }
+  .menu .more { margin-top: 52px; text-align: center; }
+
+  /* About */
+  .about-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 64px; align-items: center; }
+  .about-img { position: relative; }
+  .about-img img { width: 100%; border: var(--border); border-radius: var(--radius); box-shadow: -10px 10px 0 var(--red); }
+  .about h2 .r { color: var(--red); }
+  .about p { font-size: 1.08rem; }
+  .about .cta { margin-top: 28px; }
+  @media (max-width: 900px) { .about-grid { grid-template-columns: 1fr; gap: 44px; } }
+
+  /* Reviews */
+  .reviews { background: var(--yellow); border-block: var(--border); }
+  .review-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 26px; }
+  blockquote { margin: 0; background: #fff; border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; }
+  blockquote p { margin: 0; font-weight: 500; }
+  .stars { color: var(--red); letter-spacing: 3px; font-size: 1.15rem; }
+  blockquote footer { font-family: "Anton", sans-serif; text-transform: uppercase; letter-spacing: .05em; font-size: 1.1rem; }
+
+  /* Gallery */
+  .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 24px; }
+  .gallery-grid img { width: 100%; aspect-ratio: 1; object-fit: cover; border: var(--border); border-radius: var(--radius); box-shadow: var(--shadow); transition: transform .25s; background: var(--yellow-soft); }
+  .gallery-grid img:hover { transform: scale(1.04); }
+
+  /* Locations */
+  .locations { background: var(--ink); color: var(--cream); }
+  .locations h2 { color: var(--yellow); }
+  .locations .tag { background: var(--red); color: #fff; }
+  .loc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 26px; max-width: 880px; }
+  .loc { background: var(--yellow); color: var(--ink); border: var(--border); border-radius: var(--radius); box-shadow: 6px 6px 0 var(--red); padding: 30px; }
+  .loc h3 { font-size: 1.8rem; color: var(--red); margin-bottom: 12px; }
+  .loc p { margin: 0 0 18px; font-weight: 500; }
+  .loc a { font-weight: 700; text-decoration: none; background: var(--ink); color: var(--yellow); padding: 9px 18px; border-radius: 999px; display: inline-block; transition: transform .15s; }
+  .loc a:hover { transform: translateX(4px); }
+
+  /* Footer */
+  footer.site { background: var(--red); color: #fff; padding: 56px 0 40px; text-align: center; border-top: var(--border); }
+  footer.site .big { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: clamp(2.6rem, 11vw, 8rem); line-height: .95; color: var(--yellow); text-shadow: 4px 4px 0 var(--ink); text-decoration: none; display: block; }
+  footer.site ul { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 28px; margin: 28px 0 18px; padding: 0; font-weight: 700; }
+  footer.site ul a { text-decoration: none; }
+  footer.site ul a:hover { color: var(--yellow); }
+  .social { display: flex; justify-content: center; gap: 16px; margin-top: 8px; }
+  .social a { display: grid; place-items: center; width: 58px; height: 58px; background: var(--yellow); color: var(--ink); border: var(--border); border-radius: 50%; box-shadow: 4px 4px 0 var(--ink); transition: transform .15s, box-shadow .15s, background .15s; }
+  .social a:hover { transform: translate(-2px,-2px); box-shadow: 7px 7px 0 var(--ink); background: #fff; }
+  .social svg { width: 26px; height: 26px; }
+
+  /* Top bar socials */
+  .topbar { display: flex; align-items: center; background: var(--ink); }
+  .topbar .marquee.top { flex: 1; min-width: 0; }
+  .social.small { margin: 0; padding: 0 16px 0 10px; gap: 10px; }
+  .social.small a { width: 30px; height: 30px; border: 2px solid var(--yellow); box-shadow: none; }
+  .social.small a:hover { transform: none; box-shadow: none; background: #fff; }
+  .social.small svg { width: 15px; height: 15px; }
+
+  @media (prefers-reduced-motion: reduce) { .marquee .track, .sticker { animation: none; } html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<div class="topbar">
+<div class="marquee top" aria-label="15% off your first order online">
+  <div class="track" aria-hidden="true">
+    <span>15% off on your first order online</span><span>15% off on your first order online</span><span>15% off on your first order online</span><span>15% off on your first order online</span>
+    <span>15% off on your first order online</span><span>15% off on your first order online</span><span>15% off on your first order online</span><span>15% off on your first order online</span>
+  </div>
+</div>
+<div class="social small">
+  <a href="https://www.instagram.com/chefshawarmaal/" aria-label="Instagram" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+  </a>
+  <a href="https://www.tiktok.com/@shawarma.by.chef" aria-label="TikTok" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+  </a>
+</div>
+</div>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top">Shawarma <span>by Chef</span></a>
+    <ul>
+      <li><a href="#menu">Menu</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#locations">Find us</a></li>
+    </ul>
+    <a class="btn" href="tel:+441217587811">Order now</a>
+  </div>
+</header>
+
+<main id="main">
+  <section class="section hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="tag">Birmingham's home of shawarma</span>
+        <h1>Shawarma <span class="alt">by</span> Chef</h1>
+        <p class="lead">Freshly made chicken &amp; lamb shawarma, packed with authentic Middle Eastern spices. Served hot, made to order, delivered fast or ready for takeaway.</p>
+        <div class="cta">
+          <a class="btn" href="tel:+441217587811">Order now</a>
+          <a class="btn white" href="#menu">See the menu</a>
+        </div>
+      </div>
+      <div class="pics">
+        <img class="main" src="https://flipdish-assets.imgix.net/org48623/br17531/80af39ba-4d2a-4dec-86a0-da930187f2a5.png?w=700&h=400" alt="Freshly made shawarma from Shawarma by Chef" width="700" height="400">
+        <div class="sticker" aria-hidden="true"><div><b>15%</b>off your<br>1st order</div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee band" aria-hidden="true">
+    <div class="track">
+      <span>Chicken Shawarma</span><span>Lamb Shawarma</span><span>Falafel</span><span>Fries</span><span>Salad</span><span>Hummus</span>
+      <span>Chicken Shawarma</span><span>Lamb Shawarma</span><span>Falafel</span><span>Fries</span><span>Salad</span><span>Hummus</span>
+      <span>Chicken Shawarma</span><span>Lamb Shawarma</span><span>Falafel</span><span>Fries</span><span>Salad</span><span>Hummus</span>
+      <span>Chicken Shawarma</span><span>Lamb Shawarma</span><span>Falafel</span><span>Fries</span><span>Salad</span><span>Hummus</span>
+    </div>
+  </div>
+
+  <section class="section menu" id="menu">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Shawarma by Chef</span>
+        <h2>Menu<br>highlights</h2>
+      </div>
+      <div class="menu-grid">
+        <article class="item"><div class="ico">🌯</div><h3>Chicken Shawarma</h3><p>Juicy, spiced chicken carved fresh and wrapped hot.</p></article>
+        <article class="item"><div class="ico">🥙</div><h3>Lamb Shawarma</h3><p>Rich, tender lamb with authentic Middle Eastern spices.</p></article>
+        <article class="item"><div class="ico">🧆</div><h3>Falafel</h3><p>Crisp, golden veggie falafel, perfect with hummus.</p></article>
+        <article class="item"><div class="ico">🍟</div><h3>Fries</h3><p>Hot, crunchy fries. The ideal side for any wrap or tray.</p></article>
+        <article class="item"><div class="ico">🥗</div><h3>Salad</h3><p>Fresh, crunchy salad to keep every bite balanced.</p></article>
+        <article class="item"><div class="ico">🫓</div><h3>Hummus</h3><p>Smooth, creamy hummus made for dipping and dolloping.</p></article>
+      </div>
+      <div class="more"><a class="btn yellow" href="tel:+441217587811">Call to order</a></div>
+    </div>
+  </section>
+
+  <section class="section about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-img">
+        <img src="https://flipdish-assets.imgix.net/org48623/br17531/unnamed-5.webp?w=570" alt="Shawarma by Chef menu highlight" loading="lazy">
+      </div>
+      <div>
+        <span class="tag">About us</span>
+        <h2>Bold, honest <span class="r">flavours</span></h2>
+        <p style="margin-top:22px">Shawarma by Chef is Birmingham's home of freshly made Chicken Shawarma, Lamb Shawarma, Falafel, Fries, Salad, and Hummus. Every shawarma is crafted with authentic Middle Eastern spices and generous portions, served hot and made to order.</p>
+        <p>Whether you crave a classic wrap, a loaded tray, or a veggie Falafel with Hummus, we bring bold, honest flavours straight to your door. Order online for fast delivery or easy takeaway. No fuss, just great food.</p>
+        <div class="cta"><a class="btn" href="tel:+441217587811">Call to order</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section reviews" id="reviews">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Testimonials</span>
+        <h2>What people<br>are saying</h2>
+      </div>
+      <div class="review-grid">
+        <blockquote>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Delicious Shawarma served with fresh salads and sauce. Good price and very good service. Got to go every week, amazing taste. Worth a try.</p>
+          <footer>Razz G</footer>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Staff are really friendly, the main guy is extremely welcoming. Takes care of everyone that comes in. Hasn’t changed since the day he opened. Food quality is good, great even for the price.</p>
+          <footer>Jam</footer>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Ordered on Uber Eats, they had an offer for 30% off from 2–5pm. About 30 minutes to deliver but still so good. Best shawarma I’ve ever had, 11/10.</p>
+          <footer>Sami E</footer>
+        </blockquote>
+        <blockquote>
+          <div class="stars" aria-label="5 stars">★★★★★</div>
+          <p>Had the Mixed Tray (Medium Size) and it did not disappoint. The combo of meats was on point: juicy, flavourful and cooked just right.</p>
+          <footer>Adil R</footer>
+        </blockquote>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="gallery" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Gallery</span>
+        <h2>Taste the<br>vibe</h2>
+      </div>
+      <div class="gallery-grid">
+        <img loading="lazy" src="https://flipdish-assets.imgix.net/org48623/br17531/unnamed-1.webp?w=480&h=480&ar=1:1&fit=crop&crop=entropy" alt="Shawarma by Chef gallery photo 1">
+        <img loading="lazy" src="https://flipdish-assets.imgix.net/org48623/br17531/unnamed-3.webp?w=480&h=480&ar=1:1&fit=crop&crop=entropy" alt="Shawarma by Chef gallery photo 2">
+        <img loading="lazy" src="https://flipdish-assets.imgix.net/org48623/br17531/unnamed-4.webp?w=480&h=480&ar=1:1&fit=crop&crop=entropy" alt="Shawarma by Chef gallery photo 3">
+        <img loading="lazy" src="https://flipdish-assets.imgix.net/org48623/br17531/unnamed.webp?w=480&h=480&ar=1:1&fit=crop&crop=entropy" alt="Shawarma by Chef gallery photo 4">
+      </div>
+    </div>
+  </section>
+
+  <section class="section locations" id="locations">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="tag">Find us</span>
+        <h2>Find us in<br>Birmingham</h2>
+      </div>
+      <div class="loc-grid">
+        <div class="loc">
+          <h3>Shawarma by Chef – Hodgehill</h3>
+          <p>5 Coleshill Road,<br>Birmingham B36 8DT</p>
+          <a href="https://www.google.com/maps/search/?api=1&query=5+Coleshill+Road+Birmingham+B36+8DT">Get directions →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <a class="big" href="#top">Shawarma by Chef</a>
+    <ul>
+      <li><a href="https://www.shawarmaalchef.com/terms">Terms</a></li>
+      <li><a href="https://www.shawarmaalchef.com/privacy">Privacy</a></li>
+      <li><a href="https://www.shawarmaalchef.com/cookiepolicy">Cookie Policy</a></li>
+    </ul>
+    <div class="social">
+      <a href="https://www.instagram.com/chefshawarmaal/" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+      </a>
+      <a href="https://www.tiktok.com/@shawarma.by.chef" aria-label="TikTok" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
